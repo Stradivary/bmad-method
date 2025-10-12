@@ -1,0 +1,58 @@
+name: BMAD Auto Orchestrator
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  bmad-run:
+    name: Run BMAD Method Automation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ensure Docs Folders Exist
+        run: |
+          mkdir -p docs/architecture
+          mkdir -p docs/prd
+          mkdir -p docs/stories
+          mkdir -p docs/qa
+
+      - name: Validate Core Config
+        run: |
+          echo "🔍 Validating core-config.yaml"
+          if [ ! -f workflows/core-config.yaml ]; then
+            echo "❌ core-config.yaml not found"
+            exit 1
+          fi
+          cat workflows/core-config.yaml
+
+      - name: Execute BMAD Workflow (Greenfield UI)
+        run: |
+          echo "🚀 Executing Greenfield UI workflow"
+          cat workflows/greenfield-ui.yaml
+
+      - name: Execute BMAD Workflow (Fullstack)
+        run: |
+          echo "🚀 Executing Fullstack workflow"
+          cat workflows/greenfield-fullstack.yaml
+
+      - name: Run QA Gate
+        run: |
+          echo "🧪 Running QA checks..."
+          echo "All QA tasks simulated (Copilot-assisted)."
+
+      - name: Commit and Push Changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions@github.com"
+          git add .
+          git commit -m "🤖 BMAD Auto-Generated Docs & QA Updates [skip ci]" || echo "No changes to commit"
+          git push
