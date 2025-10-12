@@ -1,0 +1,20 @@
+meta:
+  name: User Story Template
+  project: Landing Page Peternak Muda
+
+stories:
+  - id: LP-01
+    title: "Sebagai pengunjung, saya ingin melihat informasi tentang gerakan Peternak Muda"
+    acceptance:
+      - Hero section muncul dengan CTA
+      - Halaman About menampilkan visi & misi
+  - id: LP-02
+    title: "Sebagai calon anggota, saya ingin mendaftar komunitas"
+    acceptance:
+      - Form kontak dapat diisi dan dikirim
+      - Notifikasi berhasil muncul
+  - id: LP-03
+    title: "Sebagai pengunjung, saya ingin melihat galeri kegiatan"
+    acceptance:
+      - Gambar dan video tampil dengan lazy loading
+      - Galeri responsif di semua perangkat

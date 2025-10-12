@@ -1,0 +1,27 @@
+meta:
+  name: Front-End Specification
+  project: Landing Page Peternak Muda
+
+pages:
+  - name: Home
+    components: ["Hero", "About", "Gallery", "CTA", "Footer"]
+  - name: About
+    components: ["MissionSection", "VisionSection", "Team"]
+  - name: Gallery
+    components: ["PhotoGrid", "VideoHighlight"]
+  - name: Contact
+    components: ["ContactForm", "SocialLinks"]
+
+design:
+  typography:
+    fontFamily: "Inter, sans-serif"
+    headingWeight: 700
+    bodyWeight: 400
+  palette:
+    primary: "#2563eb"
+    secondary: "#fbbf24"
+    accent: "#16a34a"
+  responsiveness:
+    breakpoints: ["sm", "md", "lg", "xl"]
+    requirement: >
+      Semua halaman harus responsif penuh di mobile dan tablet (≤768px).

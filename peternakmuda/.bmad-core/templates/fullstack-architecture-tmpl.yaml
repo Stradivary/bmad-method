@@ -1,0 +1,16 @@
+meta:
+  name: Fullstack Architecture
+  project: Landing Page Peternak Muda
+
+components:
+  frontend:
+    - Next.js App Router
+    - TailwindCSS
+    - React Hook Form
+  backend:
+    - Next.js API Route (serverless)
+  deployment:
+    - Vercel (CI/CD + Preview)
+  data_flow:
+    - "User → Form → API Route → Email Notifier"
+  diagram_hint: "Gunakan MermaidJS untuk menggambar flow data sederhana."

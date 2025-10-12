@@ -1,0 +1,20 @@
+meta:
+  name: QA Gate
+  project: Landing Page Peternak Muda
+
+criteria:
+  - id: Q01
+    name: Lighthouse Performance
+    target: "Skor minimal 90/100"
+  - id: Q02
+    name: Responsiveness
+    target: "100% mobile ready (checked via Chrome DevTools)"
+  - id: Q03
+    name: Accessibility
+    target: "Skor minimal 90 di audit"
+  - id: Q04
+    name: Build Validation
+    target: "CI/CD build sukses di Vercel"
+  - id: Q05
+    name: Contact Form Test
+    target: "Pesan terkirim ke email admin"

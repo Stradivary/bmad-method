@@ -1,0 +1,31 @@
+meta:
+  name: Project Brief
+  version: 1.0
+  project: Landing Page Peternak Muda
+  type: brief
+
+sections:
+  - title: Vision
+    content: >
+      Membangun portal digital inspiratif bagi generasi muda untuk mengenal,
+      belajar, dan berjejaring dalam dunia peternakan modern berbasis teknologi.
+
+  - title: Mission
+    content: >
+      Menyediakan landing page yang edukatif, ringan, cepat diakses,
+      dan mudah dikembangkan, sebagai pusat informasi resmi komunitas Peternak Muda.
+
+  - title: Objectives
+    list:
+      - Memperkenalkan gerakan Peternak Muda ke publik
+      - Menarik anggota dan mitra kolaborasi
+      - Mengedukasi melalui konten visual dan artikel inspiratif
+      - Menghubungkan peternak muda di seluruh Indonesia
+
+  - title: Deliverables
+    list:
+      - Website responsif berbasis Next.js + TailwindCSS
+      - Halaman profil gerakan
+      - Galeri foto/video kegiatan
+      - Form kontak & pendaftaran komunitas
+      - Dokumentasi untuk kontributor open-source

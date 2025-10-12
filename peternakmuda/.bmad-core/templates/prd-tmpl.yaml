@@ -1,0 +1,34 @@
+meta:
+  name: Product Requirements Document (PRD)
+  project: Landing Page Peternak Muda
+
+sections:
+  - title: Problem Statement
+    content: >
+      Kaum muda tertarik dengan peternakan modern tetapi tidak memiliki
+      akses informasi dan komunitas yang mudah dijangkau secara online.
+
+  - title: Product Goal
+    content: >
+      Menciptakan website representatif yang dapat menjadi pintu masuk komunitas
+      dan edukasi bagi peternak muda seluruh Indonesia.
+
+  - title: Key Features
+    list:
+      - Hero section dengan CTA "Gabung Sekarang"
+      - Profil komunitas dan visi-misi
+      - Galeri foto/video kegiatan
+      - Form kontak & pendaftaran
+      - SEO optimized (OG tags + sitemap)
+
+  - title: Success Metrics
+    list:
+      - Page load < 2 detik
+      - 1.000 pengunjung unik dalam 1 bulan pertama
+      - 200 form submission dalam 3 bulan
+
+  - title: Dependencies
+    list:
+      - Hosting di Vercel
+      - Domain peternakmuda.id
+      - API mail handler untuk form kontak

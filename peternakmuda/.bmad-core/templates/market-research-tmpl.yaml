@@ -1,0 +1,29 @@
+meta:
+  name: Market Research
+  project: Landing Page Peternak Muda
+
+sections:
+  - title: Target Audience
+    content: >
+      Mahasiswa, pelajar SMK pertanian, dan peternak muda usia 16–35 tahun
+      yang tertarik pada inovasi agrikultur modern dan ingin mengembangkan usaha ternak.
+
+  - title: Pain Points
+    list:
+      - Sulit menemukan komunitas peternak muda yang aktif
+      - Kurang informasi tentang teknologi peternakan modern
+      - Minim akses ke mentor dan peluang kolaborasi
+
+  - title: Market Opportunities
+    list:
+      - Meningkatnya tren pertanian cerdas (smart farming)
+      - Dukungan pemerintah untuk petani milenial
+      - Potensi konten edukatif dan kolaborasi bisnis
+
+  - title: Competitive Landscape
+    table:
+      headers: ["Website", "Kelebihan", "Kelemahan"]
+      rows:
+        - ["PeternakGo.id", "Aktif di marketplace", "Kurang fokus edukasi"]
+        - ["TaniHub.com", "Skala besar dan profesional", "Tidak spesifik ke peternakan"]
+        - ["PeternakMuda.id", "Komunitas muda", "Masih terbatas jangkauannya"]

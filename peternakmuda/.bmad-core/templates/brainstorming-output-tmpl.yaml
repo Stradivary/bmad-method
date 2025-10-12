@@ -1,0 +1,13 @@
+meta:
+  name: Brainstorming Output
+  project: Landing Page Peternak Muda
+
+session:
+  participants: ["Wawan", "Desainer", "AI Strategist"]
+  methods: ["Mind Mapping", "SCAMPER"]
+
+insights:
+  - idea: "Tampilkan kisah sukses peternak muda dalam bentuk video pendek"
+  - idea: "Gunakan warna alami (hijau, coklat, krem) agar terasa agraris"
+  - idea: "Tambahkan peta interaktif lokasi peternak komunitas"
+  - idea: "Buat form pendaftaran keanggotaan dengan QR scan WhatsApp Group"

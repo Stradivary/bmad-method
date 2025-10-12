@@ -1,0 +1,22 @@
+meta:
+  name: Architecture
+  project: Landing Page Peternak Muda
+  stack: [Next.js 15, TypeScript, Tailwind CSS, Vercel]
+
+architecture:
+  frontend:
+    framework: Next.js 15 (App Router)
+    styling: TailwindCSS + shadcn/ui
+    deployment: Vercel
+    optimization:
+      - Static Site Generation (SSG)
+      - Incremental Static Regeneration (ISR)
+      - Lazy loading untuk gambar dan komponen
+  backend:
+    description: >
+      Tidak diperlukan backend kompleks, hanya API contact form via serverless route (Next.js API).
+  integrations:
+    - Google Analytics 4
+    - Form submission ke email via API Route
+  infrastructure:
+    - GitHub CI/CD to Vercel

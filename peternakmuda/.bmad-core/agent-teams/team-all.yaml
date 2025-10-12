@@ -1,0 +1,109 @@
+teams:
+  - id: peternak-muda-web
+    name: Peternak Muda Web Team
+    description: >
+      Tim virtual yang bertugas membangun landing page Peternak Muda
+      menggunakan Next.js 15 (App Router), TypeScript, dan TailwindCSS.
+      Dikelola melalui sistem BMAD-METHOD dan otomatis terintegrasi
+      dengan workflow berbasis YAML dan AI Copilot.
+
+    scope:
+      - frontend
+      - uiux
+      - content
+      - qa
+      - management
+      - automation
+
+    technologies:
+      - Next.js 15
+      - TypeScript
+      - TailwindCSS
+      - Framer Motion
+      - Jest
+      - Vercel
+      - BMAD Core Framework
+
+    members:
+      - name: BMAD Master Agent
+        role: Core Manager
+        reference: ../agents/bmad-master.md
+
+      - name: BMAD Orchestrator Agent
+        role: Workflow Automation
+        reference: ../agents/bmad-orchestrator.md
+
+      - name: Architect Agent
+        role: System Architect
+        reference: ../agents/architect.md
+
+      - name: Developer Agent
+        role: Frontend Engineer
+        reference: ../agents/dev.md
+
+      - name: UX Expert Agent
+        role: UI/UX Designer
+        reference: ../agents/ux-expert.md
+
+      - name: Analyst Agent
+        role: Business Requirement Analyst
+        reference: ../agents/analyst.md
+
+      - name: Product Owner Agent
+        role: Product Vision & Direction
+        reference: ../agents/po.md
+
+      - name: Project Manager Agent
+        role: Project Coordinator
+        reference: ../agents/pm.md
+
+      - name: Scrum Master Agent
+        role: Agile Process Guardian
+        reference: ../agents/sm.md
+
+      - name: QA Agent
+        role: Quality Assurance
+        reference: ../agents/qa.md
+
+    objectives:
+      - Mendesain dan membangun landing page Peternak Muda berbasis Next.js App Router
+      - Menghasilkan UI modern, interaktif, dan edukatif
+      - Mengelola seluruh tahapan development via .bmad-core workflows
+      - Menjamin hasil build berkualitas melalui QA dan automated validation
+      - Mendeploy otomatis ke Vercel menggunakan BMAD workflows
+
+    outputs:
+      - Struktur proyek Next.js lengkap dengan Tailwind dan Framer Motion
+      - Komponen: Hero, About, Gallery, Contact, Footer
+      - Template reusable dan layout konsisten
+      - Workflow otomatis dari setup → build → QA → deploy
+
+    # 🔁 Task sequence automation
+    task-sequence:
+      - task: analyst-generate-prd
+        description: Menyusun dokumen kebutuhan dan PRD awal
+        reference: ../tasks/analyst-generate-prd.md
+
+      - task: architect-design-architecture
+        description: Merancang arsitektur teknis dan struktur halaman
+        reference: ../tasks/02_architecture-tasks.md
+
+      - task: dev-generate-devplan
+        description: Membuat rencana pengembangan berdasarkan arsitektur
+        reference: ../tasks/devplan-tasks.md
+
+      - task: uxexpert-generate-guideline
+        description: Menyusun panduan UI/UX dan struktur layout
+        reference: ../tasks/uiux-guideline-tasks.md
+
+      - task: po-validate-roadmap
+        description: Memvalidasi roadmap dan prioritas fitur
+        reference: ../tasks/roadmap-tasks.md
+
+      - task: sm-generate-story-plan
+        description: Membuat sprint plan dan user stories
+        reference: ../tasks/storyplan-tasks.md
+
+      - task: qa-generate-test-plan
+        description: Menulis test scenario dan checklist QA
+        reference: ../tasks/testplan-tasks.md

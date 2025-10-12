@@ -1,0 +1,14 @@
+meta:
+  name: Competitor Analysis
+  project: Landing Page Peternak Muda
+
+competitors:
+  - name: PeternakGo.id
+    strength: "Aktif jual beli hasil ternak"
+    weakness: "Tidak menampilkan konten edukatif"
+  - name: PeternakMuda.id
+    strength: "Spesifik komunitas anak muda"
+    weakness: "Tampilan visual masih statis"
+  - name: AgroMillenial.com
+    strength: "Dukungan pemerintah"
+    weakness: "Kurang interaktif di front-end"
