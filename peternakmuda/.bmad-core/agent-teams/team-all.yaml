@@ -66,7 +66,7 @@ teams:
         reference: ../agents/qa.md
 
     objectives:
-      - Mendesain dan membangun landing page Peternak Muda berbasis Next.js App Router
+      - Meresearch apa efek ketika dunia peternakan dibuatkan landing page
       - Menghasilkan UI modern, interaktif, dan edukatif
       - Mengelola seluruh tahapan development via .bmad-core workflows
       - Menjamin hasil build berkualitas melalui QA dan automated validation
