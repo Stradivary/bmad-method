@@ -37,3 +37,10 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Data statistik dan testimoni valid
 - Integrasi dengan sistem pendaftaran
 - Konten dapat diperbarui oleh admin
+
+## 7. Document Requirements
+- Dokumen harus menggunakan format markdown yang terstruktur dan mudah dibaca.
+- Setiap section wajib memiliki heading yang jelas dan isi yang ringkas.
+- Sertakan referensi sumber data jika ada (misal: statistik, testimoni).
+- Dokumen harus dapat diupdate secara berkala sesuai perkembangan proyek.
+- Simpan dokumen di folder `.bmad-core/context/` dengan nama yang konsisten.

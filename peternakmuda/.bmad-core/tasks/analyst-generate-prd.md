@@ -14,5 +14,9 @@ Use markdown format with sections:
 4. Key Features
 5. Content Requirements
 6. Constraints & Assumptions
+7. Buatkan Dokuments PRD yang lebih detail di folder .bmad-core/docs/prd.md
 
 Save output as `/bmad-core/context/01_requirements.md`.
+
+
+
