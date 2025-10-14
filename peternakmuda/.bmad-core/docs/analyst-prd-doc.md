@@ -42,8 +42,3 @@ Mendokumentasikan proses dan hasil kerja Analyst Agent dalam menyusun requiremen
 - Dokumen PRD lengkap dan terstruktur di `.bmad-core/context/01_requirements.md`
 - Requirement yang jelas dan dapat digunakan oleh tim PO, UX, Dev, dan QA
 - Referensi dan sumber data tercantum untuk validasi kebutuhan
-
-## 4. Catatan
-
-- Analyst wajib menginformasikan setiap perubahan requirement kepada agent terkait
-- Semua tim harus mengacu pada dokumen requirement terbaru untuk pengembangan dan validasi

@@ -12,6 +12,7 @@ Menjalankan tahapan pengembangan sesuai roadmap dan prioritas fitur dari dokumen
 ### 2. Milestone 2: Implementasi Komponen Utama
 - Fokus pada pengembangan Hero & CTA (prioritas tinggi).
 - Lanjutkan dengan About, Gallery, Contact, dan Footer (prioritas sedang).
+- **Gallery section diintegrasikan dengan API backend yang dibuat oleh BE Agent menggunakan data hardcode JSON.**
 
 ### 3. Milestone 3: Integrasi Animasi & QA
 - Integrasikan animasi pada komponen utama menggunakan Framer Motion.
@@ -29,4 +30,5 @@ Menjalankan tahapan pengembangan sesuai roadmap dan prioritas fitur dari dokumen
 - Semua milestone tercapai sesuai urutan dan waktu.
 - Fitur prioritas tinggi (Hero & CTA) selesai lebih awal.
 - QA dan animasi terintegrasi dengan baik.
+- Gallery section berhasil fetch dan render data dari API backend (gallery) yang dibuat oleh BE Agent.
 - Aplikasi berhasil dideploy ke Vercel tanpa error.

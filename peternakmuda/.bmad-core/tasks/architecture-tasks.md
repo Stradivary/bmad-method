@@ -1,33 +1,43 @@
-# Task: Implementasi Arsitektur Proyek Peternak Muda
+# Task: Implementasi Arsitektur oleh Architect Agent
 
 ## Objective
-Mewujudkan arsitektur teknis dan struktur halaman sesuai dokumen `02_architecture.md`.
+Mewujudkan arsitektur teknis dan struktur halaman sesuai dokumen `02_architecture.md` yang menjadi tanggung jawab Architect Agent.
 
 ## Steps
 
-### 1. Setup Struktur Folder
-- Buat dan pastikan struktur folder: `app`, `components`, `styles`, `public`, dan `.bmad-core`.
+### 1. Analisis Requirement
+- Membaca dan memahami dokumen requirement/PRD dari Analyst Agent.
+- Mengidentifikasi kebutuhan fitur, integrasi, dan teknologi utama.
 
-### 2. Instalasi Teknologi Utama
-- Pastikan Next.js 15, TypeScript, TailwindCSS, Framer Motion, dan Jest sudah terpasang.
+### 2. Menyusun Struktur Proyek
+- Menentukan dan mendokumentasikan struktur folder: `app`, `components`, `styles`, `public`, `data`, dan `.bmad-core`.
+- Menetapkan teknologi utama yang digunakan: Next.js 15, TypeScript, TailwindCSS, Framer Motion, Jest.
 
-### 3. Scaffold Routing & Komponen
-- Buat file routing utama di `app/page.tsx`.
-- Buat komponen utama di folder `components` (Hero, About, Gallery, Contact, Footer, CommunityStats).
+### 3. Merancang Alur Routing & Komponen
+- Menyusun rencana pembuatan file routing utama di `app/page.tsx`.
+- Menentukan komponen utama yang harus tersedia: Hero, About, Gallery, Contact, Footer, CommunityStats.
 
-### 4. Integrasi Animasi & QA
-- Integrasikan Framer Motion pada komponen yang membutuhkan animasi.
-- Setup Jest dan buat minimal satu unit test untuk setiap komponen.
+### 4. Mendefinisikan Integrasi Backend Gallery
+- Menjelaskan kebutuhan API backend untuk Gallery yang akan dibuat oleh BE Agent.
+- Mendokumentasikan skema data gallery dan lokasi file JSON (`data/gallery.json`).
+- Menyusun alur integrasi Gallery section di frontend dengan API backend.
 
-### 5. Integrasi Workflow & Deployment
-- Pastikan workflow BMAD dan pipeline deploy ke Vercel aktif.
+### 5. Menetapkan Standar Animasi & QA
+- Menentukan komponen mana yang membutuhkan animasi dengan Framer Motion.
+- Menetapkan standar pengujian unit test menggunakan Jest untuk setiap komponen.
 
-### 6. Dokumentasi
-- Dokumentasikan struktur dan dependensi di README proyek.
+### 6. Menyusun Workflow & Deployment
+- Mendokumentasikan alur workflow BMAD dan pipeline deploy ke Vercel.
+- Menjelaskan proses otomatisasi build dan deploy.
+
+### 7. Dokumentasi Arsitektur
+- Menulis dan mengupdate dokumen arsitektur di `.bmad-core/context/02_architecture.md`.
+- Menyusun diagram struktur, dependensi, dan alur integrasi API.
 
 ## Acceptance Criteria
-- Struktur folder dan file sesuai arsitektur.
-- Semua dependensi utama terpasang dan berfungsi.
-- Komponen utama tersedia dan terhubung di halaman utama.
-- Animasi dan QA berjalan baik.
-- Workflow dan deployment otomatis aktif.
+- Dokumen arsitektur lengkap dan mudah dipahami oleh tim lain.
+- Struktur folder dan teknologi utama sudah dijelaskan.
+- Alur integrasi backend dan frontend terdokumentasi dengan jelas.
+- Standar animasi dan QA sudah ditetapkan.
+- Workflow dan proses deployment terdokumentasi.
+- Semua tim dapat menggunakan dokumen arsitektur sebagai acuan pengembangan dan validasi.

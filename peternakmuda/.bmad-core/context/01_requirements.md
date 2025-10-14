@@ -22,6 +22,7 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Testimoni pengguna dan mitra
 - Statistik pencapaian komunitas
 - Kontak dan link ke media sosial
+- **Integrasi API backend untuk fitur gallery Peternak Muda (BE Agent hanya membuat API gallery pada fase ini)**
 
 ## 5. Content Requirements
 - Deskripsi platform, visi, dan misi
@@ -30,6 +31,7 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Statistik (jumlah anggota, proyek, dll)
 - Formulir pendaftaran atau link ke halaman registrasi
 - Informasi kontak dan media sosial
+- **Data galeri Peternak Muda yang diambil dari API backend**
 
 ## 6. Constraints & Assumptions
 - Konten mudah dipahami berbagai kalangan
@@ -37,6 +39,7 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Data statistik dan testimoni valid
 - Integrasi dengan sistem pendaftaran
 - Konten dapat diperbarui oleh admin
+- **API backend dibuat langsung di Next.js oleh BE Agent dengan data hardcode JSON untuk pengembangan awal**
 
 ## 7. Document Requirements
 - Dokumen harus menggunakan format markdown yang terstruktur dan mudah dibaca.
@@ -44,3 +47,12 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Sertakan referensi sumber data jika ada (misal: statistik, testimoni).
 - Dokumen harus dapat diupdate secara berkala sesuai perkembangan proyek.
 - Simpan dokumen di folder `.bmad-core/context/` dengan nama yang konsisten.
+
+## 8. Backend Engineer (BE Agent) & Tugasnya
+- BE Agent bertanggung jawab membuat dan mengelola API backend di Next.js untuk mendukung fitur landing page.
+- Tugas utama BE Agent:
+  - Mendesain dan mengimplementasikan endpoint API untuk data galeri Peternak Muda.
+  - Menggunakan data hardcode JSON di folder data untuk pengembangan awal.
+  - Menjamin integrasi API dengan frontend berjalan lancar.
+  - Mendokumentasikan spesifikasi dan cara penggunaan API.
+  - Berkolaborasi dengan tim frontend, QA, dan analyst untuk validasi kebutuhan dan hasil API.

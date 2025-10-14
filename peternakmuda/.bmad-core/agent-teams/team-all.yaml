@@ -14,6 +14,7 @@ teams:
       - qa
       - management
       - automation
+      - backend
 
     technologies:
       - Next.js 15
@@ -65,18 +66,24 @@ teams:
         role: Quality Assurance
         reference: ../agents/qa.md
 
+      - name: BE Agent
+        role: Backend Engineer
+        reference: ../agents/be.md
+
     objectives:
       - Meresearch apa efek ketika dunia peternakan dibuatkan landing page
       - Menghasilkan UI modern, interaktif, dan edukatif
       - Mengelola seluruh tahapan development via .bmad-core workflows
       - Menjamin hasil build berkualitas melalui QA dan automated validation
       - Mendeploy otomatis ke Vercel menggunakan BMAD workflows
+      - Menyediakan API dan integrasi backend untuk fitur gallery
 
     outputs:
       - Struktur proyek Next.js lengkap dengan Tailwind dan Framer Motion
       - Komponen: Hero, About, Gallery, Contact, Footer
       - Template reusable dan layout konsisten
       - Workflow otomatis dari setup → build → QA → deploy
+      - API backend untuk data gallery
 
     # 🔁 Task sequence automation
     task-sequence:
@@ -107,3 +114,7 @@ teams:
       - task: qa-generate-test-plan
         description: Menulis test scenario dan checklist QA
         reference: ../tasks/testplan-tasks.md
+
+      - task: be-generate-api-spec
+        description: Menyusun spesifikasi dan implementasi API backend (gallery)
+        reference: ../tasks/be-api-spec.md
