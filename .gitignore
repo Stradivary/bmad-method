@@ -30,6 +30,8 @@ Thumbs.db
 .windsurf/
 .trae/
 .bmad*/
+!peternakmuda/.bmad*/
+
 .cursor/
 
 # AI assistant files
