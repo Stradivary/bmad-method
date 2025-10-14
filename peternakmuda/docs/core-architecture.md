@@ -3,13 +3,7 @@
 
 ## 1. Ringkasan
 
-BMAD-METHOD adalah framework yang menyediakan workflow agentik terstruktur dan fleksibel untuk membangun dokumentasi terintegrasi serta aplikasi produk seperti landing page. Tujuan utamanya adalah memberikan alur kerja yang repeatable, berkualitas, dan mudah diadaptasi untuk pengembangan berbasis tim virtual dan AI agent.
-
-Pada proyek Landing Page Peternak Muda, BMAD-METHOD digunakan untuk:
-- Perencanaan kebutuhan dan fitur utama
-- Desain arsitektur teknis dan UI/UX
-- Eksekusi pengembangan secara bertahap dan terkontrol
-- Validasi kualitas melalui QA dan checklist
+BMAD-METHOD adalah framework yang menyediakan workflow agentik terstruktur dan fleksibel untuk membangun dokumentasi terintegrasi serta aplikasi produk seperti landing page. Pada proyek Landing Page Peternak Muda, flow utama dimulai dari **agent-teams** yang mendefinisikan tim virtual, tugas, dan goal proyek. Seluruh proses perencanaan, pengembangan, dan validasi selalu mengacu pada struktur dan workflow yang ditetapkan di agent-teams.
 
 ## 2. Diagram Arsitektur Sistem
 
@@ -17,63 +11,60 @@ Pada proyek Landing Page Peternak Muda, BMAD-METHOD digunakan untuk:
 graph TD
     subgraph Proyek Peternak Muda
         subgraph BMAD Core
-            A[".bmad-core"]
-            A --> B["agents"]
-            A --> C["agent-teams"]
-            A --> D["context"]
-            A --> E["tasks"]
-            A --> F["docs"]
-            A --> G["checklists"]
+            A[".bmad-core/agent-teams"]
+            B[".bmad-core/agents"]
+            C[".bmad-core/context"]
+            D[".bmad-core/tasks"]
+            E[".bmad-core/docs"]
+            F[".bmad-core/checklists"]
         end
 
         subgraph Frontend
-            H["frontend/app"]
-            I["frontend/components"]
-            J["frontend/public"]
-            K["frontend/styles"]
+            G["frontend/app"]
+            H["frontend/components"]
+            I["frontend/public"]
+            J["frontend/styles"]
         end
 
+        A -- mendefinisikan tim, tugas, dan goal --> B
         B -- mendefinisikan peran dan workflow --> C
-        C -- mendefinisikan tim dan tujuan --> D
-        D -- mendefinisikan kebutuhan, guideline, arsitektur --> E
-        E -- task detail untuk implementasi --> F
-        F -- output dokumen akhir --> G
-        G -- validasi proses dan hasil kerja --> F
+        C -- mendefinisikan kebutuhan, guideline, arsitektur --> D
+        D -- task detail untuk implementasi --> E
+        E -- output dokumen akhir --> F
+        F -- validasi proses dan hasil kerja --> E
 
+        G --> H
         H --> I
-        I --> J
-        I --> K
+        H --> J
     end
 
     subgraph Lingkungan Target
-        L["IDE (VS Code, Cursor, dll)"]
-        M["Web UI (ChatGPT, Gemini, dsb)"]
+        K["IDE (VS Code, Cursor, dll)"]
+        L["Web UI (ChatGPT, Gemini, dsb)"]
     end
 
+    F --> K
     F --> L
-    F --> M
 
     style A fill:#1a73e8,color:#fff
-    style F fill:#34a853,color:#fff
+    style E fill:#34a853,color:#fff
 ```
 
-## 3. Komponen Inti
+## 3. Komponen Utama
 
-### 3.1. Agents (`.bmad-core/agents/`)
+### 3.1. Agent Teams (`.bmad-core/agent-teams/`)
+- **Fungsi Utama**: Titik awal workflow. Mendefinisikan tim virtual, tugas, scope, teknologi, dan goal proyek. File seperti `team-all.yaml` menjadi referensi utama seluruh agent dan proses.
+- **Alur**: Semua agents, context, dan task wajib mengacu pada definisi tim dan workflow di agent-teams.
+
+### 3.2. Agents (`.bmad-core/agents/`)
 - Mendefinisikan peran, misi, dan workflow setiap agent (analyst, dev, ux-expert, qa, dll).
-- Setiap agent memiliki dependensi pada task, template, checklist, dan dokumen context.
-
-### 3.2. Agent Teams (`.bmad-core/agent-teams/`)
-- Mendefinisikan tim virtual, tugas, dan goal proyek.
-- File seperti `team-all.yaml` berisi daftar anggota, scope, teknologi, dan tujuan utama.
+- Setiap agent membaca dan mengacu pada `team-all.yaml` untuk memahami tugas dan goal.
 
 ### 3.3. Context (`.bmad-core/context/`)
-- Berisi dokumen kebutuhan, guideline, arsitektur, dan roadmap.
-- Dibuat berdasarkan tugas dan peran agent serta tim.
+- Berisi dokumen kebutuhan, guideline, arsitektur, dan roadmap yang dibuat berdasarkan tugas dan peran agent serta tim.
 
 ### 3.4. Tasks (`.bmad-core/tasks/`)
-- Task detail yang dijalankan agent sesuai context.
-- Menjadi acuan kerja agent untuk menghasilkan dokumen atau implementasi.
+- Task detail yang dijalankan agent sesuai context. Menjadi acuan kerja agent untuk menghasilkan dokumen atau implementasi.
 
 ### 3.5. Docs (`.bmad-core/docs/`)
 - Output dokumen akhir dari setiap agent, seperti PRD, hasil QA, guideline, dan lainnya.
@@ -86,22 +77,26 @@ graph TD
 
 ## 4. Alur Kerja BMAD-METHOD untuk Peternak Muda
 
-1. **Ide & Perencanaan**  
-   Analyst dan tim melakukan riset kebutuhan, menyusun PRD, dan mendefinisikan persona utama.
-2. **Desain Arsitektur & UI/UX**  
-   Architect dan UX Expert membuat dokumen arsitektur teknis dan guideline desain.
-3. **Pengembangan Bertahap**  
-   Scrum Master membuat story, Developer mengimplementasikan task satu per satu sesuai context dan arsitektur.
-4. **Validasi & QA**  
-   QA agent melakukan pengujian, review, dan validasi hasil kerja menggunakan checklist.
-5. **Dokumentasi & Output**  
+1. **Agent-Teams**  
+   Definisikan tim, tugas, scope, dan goal di `agent-teams/team-all.yaml`.
+2. **Agents**  
+   Setiap agent membaca dan mengacu pada agent-teams untuk memahami peran dan workflow.
+3. **Context**  
+   Dokumen kebutuhan, guideline, dan arsitektur dibuat berdasarkan tugas dan peran agent.
+4. **Tasks**  
+   Task detail dibuat oleh agent sesuai context dan diimplementasikan secara bertahap.
+5. **Docs**  
    Semua hasil kerja didokumentasikan di folder docs dan siap digunakan untuk deploy atau presentasi.
+6. **Checklists & QA**  
+   Validasi proses dan hasil kerja menggunakan checklist dan QA agent.
+7. **Frontend**  
+   Implementasi aplikasi dan komponen UI sesuai task dan context yang telah dibuat.
 
 ## 5. Integrasi & Delivery
 
-- Semua workflow dapat dijalankan di IDE maupun Web UI.
+- Semua workflow dimulai dari agent-teams dan dijalankan di IDE maupun Web UI.
 - Dokumen dan artefak utama (PRD, arsitektur, checklist, dsb) selalu diupdate dan diinformasikan ke agent terkait.
-- Setiap penambahan fitur baru wajib mengikuti alur: update context, task, dan validasi dengan checklist.
+- Setiap penambahan fitur baru wajib mengikuti alur: update agent-teams, context, task, dan validasi dengan checklist.
 
 ## 6. Output Utama
 
