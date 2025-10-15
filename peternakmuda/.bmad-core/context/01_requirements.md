@@ -22,7 +22,8 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Testimoni pengguna dan mitra
 - Statistik pencapaian komunitas
 - Kontak dan link ke media sosial
-- **Integrasi API backend untuk fitur gallery Peternak Muda (BE Agent hanya membuat API gallery pada fase ini)**
+- Integrasi API backend untuk fitur gallery Peternak Muda (BE Agent hanya membuat API gallery pada fase ini)
+- Setiap komponen utama harus memiliki unit test untuk memastikan kualitas dan fungsionalitas
 
 ## 5. Content Requirements
 - Deskripsi platform, visi, dan misi
@@ -31,7 +32,7 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Statistik (jumlah anggota, proyek, dll)
 - Formulir pendaftaran atau link ke halaman registrasi
 - Informasi kontak dan media sosial
-- **Data galeri Peternak Muda yang diambil dari API backend**
+- Data galeri Peternak Muda yang diambil dari API backend
 
 ## 6. Constraints & Assumptions
 - Konten mudah dipahami berbagai kalangan
@@ -39,7 +40,8 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Data statistik dan testimoni valid
 - Integrasi dengan sistem pendaftaran
 - Konten dapat diperbarui oleh admin
-- **API backend dibuat langsung di Next.js oleh BE Agent dengan data hardcode JSON untuk pengembangan awal**
+- API backend dibuat langsung di Next.js oleh BE Agent dengan data hardcode JSON untuk pengembangan awal
+- Setiap komponen utama wajib memiliki unit test yang dapat dijalankan secara otomatis
 
 ## 7. Document Requirements
 - Dokumen harus menggunakan format markdown yang terstruktur dan mudah dibaca.
@@ -56,3 +58,7 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
   - Menjamin integrasi API dengan frontend berjalan lancar.
   - Mendokumentasikan spesifikasi dan cara penggunaan API.
   - Berkolaborasi dengan tim frontend, QA, dan analyst untuk validasi kebutuhan dan hasil API.
+
+## 9. Unit Test & QA
+- Developer Agent wajib membuat unit test untuk setiap komponen utama (Hero, CommunityStatsAbout, Gallery, Contact, Footer).
+- Unit test harus dijalankan secara otomatis sebelum proses deploy.

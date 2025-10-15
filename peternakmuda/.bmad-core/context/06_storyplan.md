@@ -14,8 +14,9 @@
 - Semua komponen tampil responsif
 - CTA berfungsi dan terhubung ke sistem pendaftaran
 - Konten mudah dipahami
-- **Gallery section menampilkan data foto dari API backend (gallery) dan terintegrasi dengan frontend**
+- Gallery section menampilkan data foto dari API backend (gallery) dan terintegrasi dengan frontend
+- Setiap komponen utama (Hero, CommunityStats, About, Gallery, Contact, Footer) memiliki unit test yang dijalankan otomatis sebelum proses deploy untuk memastikan kualitas dan fungsionalitas
 
 ## Breakdown
 - Sprint 1: Hero, About, CTA
-- Sprint 2: Gallery (integrasi API backend oleh BE Agent), Contact, Footer
+- Sprint 2: Gallery (integrasi API backend oleh BE Agent), Contact, Footer, pembuatan unit test untuk setiap komponen utama
