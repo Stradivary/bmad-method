@@ -1,55 +1,53 @@
-# Dokumentasi Architect: Proses Pembuatan & Pembacaan Arsitektur Landing Page Peternak Muda
+# Architect Doc: Analisis Kebutuhan & Desain Arsitektur
 
-## 1. Tujuan
-Mendokumentasikan proses kerja Architect Agent dalam merancang, menulis, dan menjelaskan arsitektur teknis untuk Landing Page Peternak Muda, serta memberikan panduan cara membaca dan memahami output arsitektur yang dihasilkan.
+## Ringkasan
+Dokumen ini merangkum interpretasi kebutuhan (mengacu team-all.yaml dan requirements) menjadi arsitektur teknis implementatif untuk landing page Peternak Muda berbasis Next.js 15 (App Router) dan TypeScript, termasuk kebijakan unit test FE/BE dan integrasi CI/CD.
 
-## 2. Langkah Kerja Architect
+## Target & Batasan
+- Target: Landing page informatif, cepat, responsif, dengan API Gallery sederhana.
+- Batasan:
+  - Data awal gallery dari file JSON (`data/gallery.json`)
+  - Semua task FE/BE wajib ada unit test; QA tidak menulis/menjalankan UT.
 
-### 1. Analisis Kebutuhan
-- Membaca dokumen requirement/PRD dari Analyst Agent di `.bmad-core/context/01_requirements.md`.
-- Memahami fitur utama, target user, dan prioritas bisnis.
+## Keputusan Desain Utama
+1. App Router Next.js 15
+   - Struktur `app/` dengan `layout.tsx` dan `page.tsx`.
+   - API route handler di `app/api/gallery/route.ts`.
+2. Path Alias
+   - `@/` mengarah ke root frontend untuk import yang rapi (Jest di-map via moduleNameMapper).
+3. Unit Test Policy
+   - FE: seluruh kode UI relevan (app, components, hooks, utils/lib) diuji; komponen utama wajib ada UT di `components/__tests__/`. Tambahan: `app/layout.test.tsx`, `app/page.test.tsx`.
+   - BE: hanya `app/api/**` dan modul pendukung endpoint diuji; disarankan berdampingan `route.test.ts`.
+   - CI menjalankan test + coverage sebelum deploy.
+4. Mocking Standar
+   - `framer-motion`, `next/font`, `next/navigation` dimock saat test.
+   - Untuk test BE dapat memock `next/server` atau data `@/data/gallery.json` agar stabil.
+5. Performance & UX
+   - Komponen ringan, animasi halus (Framer Motion dimock saat test).
+   - Responsif mobile-first, a11y dasar.
 
-### 2. Menyusun Struktur Proyek
-- Menentukan teknologi utama (Next.js, TypeScript, TailwindCSS, Framer Motion).
-- Membuat struktur folder dan file:
-  - `/app` : Routing utama
-  - `/components` : Komponen UI
-  - `/styles` : Konfigurasi Tailwind dan CSS
-  - `/public` : Asset statis
-  - `/data` : Data hardcode JSON untuk kebutuhan API backend
-  - `.bmad-core` : Workflow & context BMAD
+## Struktur Proyek
+Lihat “Struktur Folder” pada 02_architecture.md. Komponen utama: Hero, CommunityStats, About, Gallery, Contact, Footer.
 
-### 3. Merancang Integrasi Backend
-- Mendefinisikan kebutuhan API backend (misal: API gallery).
-- Menentukan skema data dan lokasi file JSON (`/data/gallery.json`).
-- Menulis rencana integrasi API backend dengan frontend (Gallery Section).
+## API Gallery
+- GET `/api/gallery` → 200 JSON array of `{ id, title, image, description }`
+- Implementasi: `NextResponse.json(gallery)` dari `@/data/gallery.json`
+- Error handling sederhana; data kosong → `[]` (200).
 
-### 4. Menulis Dokumen Arsitektur
-- Mendokumentasikan struktur proyek, dependensi, dan alur integrasi di `.bmad-core/context/02_architecture.md`.
-- Menjelaskan diagram folder dan dependensi utama.
-- Menulis catatan khusus untuk Backend Engineer (BE Agent) terkait implementasi API.
+## Testing & CI
+- Jest + React Testing Library + jest-dom.
+- Global env jsdom; override Node untuk test route via docblock.
+- Coverage mengumpulkan dari `components/**` dan `app/**` (kecuali berkas test).
+- Pipeline: `npm test` dan `npm run test:coverage` sebagai gate; laporan coverage disimpan.
 
-### 5. Validasi & Review
-- Melakukan review bersama tim Dev, BE, dan QA untuk memastikan arsitektur dapat diimplementasikan dengan baik.
-- Update dokumen arsitektur jika ada perubahan kebutuhan atau teknologi.
+## Risiko & Mitigasi
+- Flaky test animasi → mock framer-motion.
+- Path alias gagal di Jest → pastikan moduleNameMapper `^@/(.*)$` → `<rootDir>/$1`.
+- Perubahan kontrak API → dokumentasi versi & komunikasi lintas tim.
 
-## 3. Cara Membaca Output Dokumen Arsitektur
+## Tindak Lanjut
+- Sinkron berkala dengan PO/Analyst untuk perubahan requirement.
+- Tambah guard/validator bila data dinamis diadopsi.
+- Pertimbangkan threshold coverage minimum setelah baseline stabil.
 
-### Struktur Utama
-- **Struktur Proyek**: Menjelaskan teknologi dan folder utama yang digunakan.
-- **Struktur Folder**: Diagram atau list folder dan file penting.
-- **Dependensi Utama**: Daftar library dan tools yang wajib diinstall.
-- **Integrasi Backend**: Penjelasan API backend yang harus dibuat, data yang digunakan, dan cara frontend mengaksesnya.
-- **Catatan Backend**: Instruksi khusus untuk BE Agent terkait implementasi API.
-
-### Contoh Pembacaan
-- Jika ingin mengetahui lokasi data gallery, lihat bagian `/data/gallery.json`.
-- Untuk memahami alur integrasi API, baca bagian "Integrasi Backend" dan "Catatan Backend".
-- Untuk setup teknologi, cek bagian "Struktur Proyek" dan "Dependensi Utama".
-- Untuk validasi hasil implementasi, pastikan semua langkah di "Catatan Backend" dan "Integrasi" sudah dijalankan.
-
-## 4. Output Architect
-
-- Dokumen arsitektur lengkap di `.bmad-core/context/02_architecture.md`
-- Struktur folder dan dependensi yang jelas untuk tim Dev dan BE
-- Panduan integrasi API backend untuk Gallery Section
+Catatan: Jika terdapat perbedaan dengan agents/01_requirements.yaml, lampirkan file tersebut untuk penyelarasan lebih lanjut.

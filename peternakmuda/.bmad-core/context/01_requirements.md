@@ -9,20 +9,27 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Mitra Bisnis
 - Pemerhati Agrikultur
 
-## 3. Goals & Value Proposition
+## 3. Tujuan Bisnis
 - Menarik minat dan kepercayaan calon pengguna
 - Menjelaskan keunggulan dan manfaat bergabung
 - Memudahkan akses informasi dan pendaftaran
-- Menampilkan testimoni dan pencapaian komunitas
+- Menampilkan capaian komunitas (CommunityStats)
+
+## 3.1 Objectives (Sinkron dengan team-all.yaml)
+- Deliver landing page production-ready menggunakan Next.js, TypeScript, TailwindCSS.
+- Pastikan CI/CD otomatis dari build hingga deploy (Vercel) dengan gate test dan coverage.
+- Semua task FE dan BE wajib menyertakan unit test dan output yang dapat diuji.
+- Dokumentasi arsitektur, API, dan prosedur test jelas, ringkas, dan dapat diikuti tim.
 
 ## 4. Key Features
 - Hero section dengan tagline dan visual menarik
 - Penjelasan singkat tentang platform dan misinya
 - Fitur pendaftaran/CTA jelas
 - Testimoni pengguna dan mitra
-- Statistik pencapaian komunitas (CommunityStats)
-- Integrasi API backend untuk fitur gallery Peternak Muda
-- Setiap pengembangan wajib disertai unit test sesuai ketentuan cakupan FE dan BE
+- Statistik pencapaian komunitas
+- Kontak dan link ke media sosial
+- Integrasi API backend untuk fitur gallery Peternak Muda (BE Agent hanya membuat API gallery pada fase ini)
+- Setiap komponen utama harus memiliki unit test untuk memastikan kualitas dan fungsionalitas
 
 ## 5. Content Requirements
 - Deskripsi platform, visi, dan misi
@@ -59,24 +66,24 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
   - Berkolaborasi dengan tim frontend, QA, dan analyst untuk validasi kebutuhan dan hasil API.
 
 ## 9. Unit Test & QA
-- Semua tugas pengembangan wajib menyertakan unit test sebagai bagian dari deliverable dan akan dijalankan otomatis sebelum deploy.
-- Frontend (FE):
-  - Cakupan unit test untuk seluruh kode FE di folder frontend: app, components, hooks, utils, lib, dan modul FE lain yang digunakan UI.
-  - Pengecualian: file konfigurasi dan deklarasi tipe (mis. next.config.js, tailwind.config.js, postcss.config.js, jest/babel config, *.d.ts).
-  - Penempatan file test: boleh berdampingan dengan file sumber atau di dalam folder __tests__.
-  - Pola nama file test yang disarankan: *.test.ts, *.test.tsx, *.spec.ts, *.spec.tsx.
-- Backend (BE):
-  - Cakupan unit test hanya untuk route handler di app/api/** dan file pendukung BE yang langsung digunakan oleh endpoint (mis. validator, helper, service).
-  - Tidak perlu unit test untuk script deploy, konfigurasi, atau utilitas yang tidak dipanggil oleh endpoint.
-  - Pola nama file test sama dengan FE; dapat ditempatkan berdampingan atau di __tests__/api.
-- CI/Automasi:
-  - Pipeline harus menjalankan perintah npm test dan npm run test:coverage sebelum deploy ke Vercel.
-  - Hasil test dan coverage digunakan sebagai gate kualitas sebelum rilis.
-- QA:
-  - QA melakukan validasi fungsional dan integrasi (acceptance/end-to-end) dan memverifikasi bahwa unit test tersedia serta lulus, namun QA tidak menulis/menjalankan unit test FE/BE secara langsung.
+- Developer Agent wajib membuat unit test untuk setiap komponen utama (Hero, CommunityStatsAbout, Gallery, Contact, Footer).
+- Unit test harus dijalankan secara otomatis sebelum proses deploy.
 
 ## 10. Outputs yang Diharapkan
-- Dokumen requirement lengkap dan terstruktur.
-- Komponen frontend siap deploy beserta unit test untuk seluruh kode FE yang relevan UI.
-- Endpoint API (mis. /api/gallery) beserta unit test terbatas pada app/api dan modul pendukungnya.
-- Dokumentasi cara menjalankan test dan membaca hasil (test + coverage).
+- Dokumen PRD yang terupdate dan tersimpan di lokasi yang tepat
+- Unit test frontend di `frontend/components/__tests__/` dan app test (`frontend/app/*.test.tsx`)
+- Unit test backend hanya untuk route handler di `frontend/app/api/**` dan modul pendukung endpoint
+- CI configuration untuk menjalankan test + coverage sebelum deploy
+- Dokumentasi cara menjalankan test, coverage, dan interpretasi hasil di `.bmad-core/docs/`
+- Frontend components: Hero, CommunityStats, About, Gallery, Contact, Footer
+- Backend API endpoints (contoh: `/api/gallery`) beserta spesifikasi dan UT
+
+## 11. Catatan Tambahan
+- Pastikan semua anggota tim memahami dan menyetujui PRD ini.
+- Lakukan review dan update PRD secara berkala untuk mencerminkan perkembangan proyek.
+
+## 12. Risiko & Mitigasi
+- Kemungkinan perubahan kebutuhan bisnis → Lakukan evaluasi rutin dan update PRD jika diperlukan.
+- Risiko keterlambatan pengembangan → Monitor progres secara berkala dan sesuaikan jadwal jika diperlukan.
+- Path alias gagal di Jest → pastikan `moduleNameMapper` `^@/(.*)$` → `<rootDir>/$1`
+- Ketidaksinkronan ekspektasi tim → PRD menyertakan Objectives & Outputs yang tersinkron dengan `agent-teams/team-all.yaml`

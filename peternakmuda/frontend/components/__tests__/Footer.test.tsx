@@ -23,3 +23,25 @@ describe("Footer Component", () => {
 		expect(found).toBeTruthy();
 	});
 });
+
+describe("Footer social links", () => {
+	it("renders Twitter link with correct attributes", () => {
+		render(<Footer />);
+		const link = screen.getByRole("link", { name: /twitter peternak muda/i });
+		expect(link).toBeInTheDocument();
+		expect(link).toHaveAttribute("href", "https://x.com/peternakmuda");
+		expect(link).toHaveAttribute("target", "_blank");
+		expect(link).toHaveAttribute("rel");
+		expect(link.getAttribute("rel")).toMatch(/noopener/i);
+	});
+
+	it("renders Facebook link with correct attributes", () => {
+		render(<Footer />);
+		const link = screen.getByRole("link", { name: /facebook peternak muda/i });
+		expect(link).toBeInTheDocument();
+		expect(link).toHaveAttribute("href", "https://facebook.com/peternakmuda");
+		expect(link).toHaveAttribute("target", "_blank");
+		expect(link).toHaveAttribute("rel");
+		expect(link.getAttribute("rel")).toMatch(/noopener/i);
+	});
+});

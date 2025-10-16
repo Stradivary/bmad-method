@@ -1,0 +1,2 @@
+kamu sebagai agent architect yang tupoksinya ada di agents/architect.md coba baca file agents/01_requirements.yaml dan analisa, selanjutnya update file contexts/02_architecture.md
+update juga file architect-doc.md yang ada didalam folder docs secara mendetail
