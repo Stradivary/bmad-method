@@ -77,7 +77,7 @@ teams:
       - Menjamin hasil build berkualitas melalui QA dan automated validation
       - Mendeploy otomatis ke Vercel menggunakan BMAD workflows
       - Menyediakan API dan integrasi backend untuk fitur gallery
-      - Membuat unit test untuk setiap komponen utama agar kualitas dan fungsionalitas terjaga
+      - Membuat unit test untuk setiap pengerjaan di fe dan be agar kualitas dan fungsionalitas terjaga
 
     outputs:
       - Struktur proyek Next.js lengkap dengan Tailwind dan Framer Motion
@@ -85,7 +85,7 @@ teams:
       - Template reusable dan layout konsisten
       - Workflow otomatis dari setup → build → QA → deploy
       - API backend untuk data gallery
-      - Unit test untuk setiap komponen utama di frontend
+      - Unit test untuk setiap file dan komponen yang dibuat oleh fe dan be
 
     # 🔁 Task sequence automation
     task-sequence:

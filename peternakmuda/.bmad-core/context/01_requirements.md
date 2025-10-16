@@ -20,10 +20,9 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
 - Penjelasan singkat tentang platform dan misinya
 - Fitur pendaftaran/CTA jelas
 - Testimoni pengguna dan mitra
-- Statistik pencapaian komunitas
-- Kontak dan link ke media sosial
-- Integrasi API backend untuk fitur gallery Peternak Muda (BE Agent hanya membuat API gallery pada fase ini)
-- Setiap komponen utama harus memiliki unit test untuk memastikan kualitas dan fungsionalitas
+- Statistik pencapaian komunitas (CommunityStats)
+- Integrasi API backend untuk fitur gallery Peternak Muda
+- Setiap pengembangan wajib disertai unit test sesuai ketentuan cakupan FE dan BE
 
 ## 5. Content Requirements
 - Deskripsi platform, visi, dan misi
@@ -60,5 +59,24 @@ Landing Page Peternak Muda adalah halaman utama yang memperkenalkan platform Pet
   - Berkolaborasi dengan tim frontend, QA, dan analyst untuk validasi kebutuhan dan hasil API.
 
 ## 9. Unit Test & QA
-- Developer Agent wajib membuat unit test untuk setiap komponen utama (Hero, CommunityStatsAbout, Gallery, Contact, Footer).
-- Unit test harus dijalankan secara otomatis sebelum proses deploy.
+- Semua tugas pengembangan wajib menyertakan unit test sebagai bagian dari deliverable dan akan dijalankan otomatis sebelum deploy.
+- Frontend (FE):
+  - Cakupan unit test untuk seluruh kode FE di folder frontend: app, components, hooks, utils, lib, dan modul FE lain yang digunakan UI.
+  - Pengecualian: file konfigurasi dan deklarasi tipe (mis. next.config.js, tailwind.config.js, postcss.config.js, jest/babel config, *.d.ts).
+  - Penempatan file test: boleh berdampingan dengan file sumber atau di dalam folder __tests__.
+  - Pola nama file test yang disarankan: *.test.ts, *.test.tsx, *.spec.ts, *.spec.tsx.
+- Backend (BE):
+  - Cakupan unit test hanya untuk route handler di app/api/** dan file pendukung BE yang langsung digunakan oleh endpoint (mis. validator, helper, service).
+  - Tidak perlu unit test untuk script deploy, konfigurasi, atau utilitas yang tidak dipanggil oleh endpoint.
+  - Pola nama file test sama dengan FE; dapat ditempatkan berdampingan atau di __tests__/api.
+- CI/Automasi:
+  - Pipeline harus menjalankan perintah npm test dan npm run test:coverage sebelum deploy ke Vercel.
+  - Hasil test dan coverage digunakan sebagai gate kualitas sebelum rilis.
+- QA:
+  - QA melakukan validasi fungsional dan integrasi (acceptance/end-to-end) dan memverifikasi bahwa unit test tersedia serta lulus, namun QA tidak menulis/menjalankan unit test FE/BE secara langsung.
+
+## 10. Outputs yang Diharapkan
+- Dokumen requirement lengkap dan terstruktur.
+- Komponen frontend siap deploy beserta unit test untuk seluruh kode FE yang relevan UI.
+- Endpoint API (mis. /api/gallery) beserta unit test terbatas pada app/api dan modul pendukungnya.
+- Dokumentasi cara menjalankan test dan membaca hasil (test + coverage).
