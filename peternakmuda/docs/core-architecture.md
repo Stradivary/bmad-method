@@ -67,7 +67,15 @@ graph TD
 - Task detail yang dijalankan agent sesuai context. Menjadi acuan kerja agent untuk menghasilkan dokumen atau implementasi.
 
 ### 3.5. Docs (`.bmad-core/docs/`)
-- Output dokumen akhir dari setiap agent, seperti PRD, hasil QA, guideline, dan lainnya.
+- Fungsi Utama: repositori dokumentasi proses dan hasil kerja yang lebih detail dari setiap task yang dijalankan oleh masing-masing agent (analyst, architect, dev FE, BE, QA, dsb). Berfungsi sebagai living documentation yang menjadi referensi rilis.
+- Isi Umum (contoh):
+  - PRD dan pembaruan analisis (analyst-prd-doc.md)
+  - Ringkasan arsitektur yang dapat dibaca non-teknis
+  - Spesifikasi API dan panduan integrasi (dev-be-doc.md)
+  - Dokumentasi unit test FE/BE (dev-fe-ut-doc.md, dev-be-ut-doc.md)
+  - Test plan, QA checklist, dan laporan hasil pengujian
+  - Laporan CI (test + coverage) dan artefak bukti (tautan/log)
+  - Catatan keputusan teknis (decision log) dan change log
 
 ### 3.6. Checklists (`.bmad-core/checklists/`)
 - Berisi checklist proses, story, dan validasi untuk memastikan setiap tahap kerja sesuai standar dan kualitas.

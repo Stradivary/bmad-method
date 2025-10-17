@@ -74,21 +74,27 @@ graph TD
 **Poin Penting:**  
 Setelah PO memastikan dokumen selaras, pindahkan dokumen ke folder proyek Anda:
 
-1. **Salin Dokumen:** Pastikan `docs/prd.md` dan `docs/architecture.md` ada di folder `docs/`.
+1. **Salin Dokumen:** Pastikan `docs/analyst-prd-doc.md` dan `docs/architect-doc.md` ada di folder `docs/`.
 2. **Buka di IDE:** Mulai pengembangan di IDE pilihan Anda.
 3. **Shard Dokumen:** PO melakukan sharding PRD dan Arsitektur.
 4. **Mulai Pengembangan:** Lanjutkan ke siklus pengembangan inti.
 
-### Lokasi Standar Dokumen
-
-```
-PRD              → docs/prd.md
-Arsitektur       → docs/architecture.md
-Epics Shard      → docs/epics/
-Stories Shard    → docs/stories/
-QA Assessments   → docs/qa/assessments/
-QA Gates         → docs/qa/gates/
-```
+### Fungsi Folder docs/
+- Tujuan: menjadi pusat dokumentasi proses dan hasil kerja yang lebih detail dari setiap task yang dijalankan oleh masing-masing agent (Analyst, Architect, Dev FE, BE, QA, dsb). Bersifat living documentation untuk referensi rilis.
+- Isi Umum:
+  - PRD dan pembaruan analisis (analyst-prd-doc.md)
+  - Ringkasan/arsitektur teknis yang mudah dibaca
+  - Spesifikasi API dan panduan integrasi (dev-be-doc.md)
+  - Dokumentasi unit test FE/BE (dev-fe-ut-doc.md, dev-be-ut-doc.md)
+  - Test plan, QA checklist, dan laporan hasil pengujian
+  - Laporan CI (test + coverage) dan artefak bukti (tautan/log)
+  - Decision log dan change log
+- Struktur Disarankan (per agent/topik):
+  - docs/analyst-prd-doc.md
+  - docs/dev-fe-ut-doc.md
+  - docs/dev-be-doc.md
+  - docs/dev-be-ut-doc.md
+  - docs/qa-test-report.md
 
 ### Siklus Pengembangan Inti (IDE)
 
